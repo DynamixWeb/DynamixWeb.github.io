@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Página con botón al fondo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --fg: #e2e8f0;
+      --accent: #22c55e;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -200px, #1f2937, var(--bg));
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    header {
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid #334155;
+    }
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    .bloque {
+      margin: 2rem 0;
+      padding: 1rem;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+    }
+    .spacer {
+      height: 750vh; /* “Obliga” a bajar mucho */
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.04));
+      border-radius: 12px;
+      margin: 2rem 0;
+    }
+    footer {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+      border-top: 1px solid #334155;
+      text-align: center;
+    }
+    button {
+      appearance: none;
+      border: none;
+      padding: 0.9rem 1.2rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #052e1f;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(34,197,94,0.35);
+      transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+    }
+    button:hover { transform: translateY(-1px); filter: saturate(1.2); }
+    button:active { transform: translateY(0); box-shadow: 0 4px 16px rgba(34,197,94,0.25); }
+  </style>
+</head>
+<body><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7004459202508753"
+     crossorigin="anonymous"></script>
+  <header>
+    <h1>Botón al fondo</h1>
+    <p>Desplázate hacia abajo para encontrar el botón.</p>
+  </header>
+
+  <main>
+    <div class="bloque">
+      <h2>Mensaje de Dynamix</h2>
+      <p>Aqui encontraras lo que buscas c:</p>
+    </div>
+
+    <div class="bloque">
+      <h2>Contenido</h2>
+      <p>Exploit o Script subido al canal de Dynamix</p>
+    </div>
+
+    <div class="spacer" aria-hidden="true"></div>
+
+    <div class="bloque">
+      <h2>Mensaje</h2>
+      <p>Llegaste al final, toca el boton y te redirigirá a otra pagina.</p>
+    </div>
+  </main>
+
+  <footer>
+    <button id="cta">Toca Aqui</button>
+    <p style="margin-top:0.75rem; opacity:0.8;">☝ ¡Gracias por el apoyo! 👆</p>
+  </footer>
+
+<script>
+  const btn = document.getElementById('cta');
+  let tiempo = 30; // segundos iniciales
+
+  // deshabilitamos el botón al inicio
+  btn.disabled = true;
+  btn.textContent = `Botón disponible en ${tiempo}s`;
+
+  const intervalo = setInterval(() => {
+    tiempo--;
+    btn.textContent = `Botón disponible en ${tiempo}s`;
+
+    if (tiempo <= 0) {
+      clearInterval(intervalo);
+      btn.disabled = false;
+      btn.textContent = "Presiona Aqui";
+    }
+  }, 1000);
+
+  btn.addEventListener('click', () => {
+    alert('¡Has presionado el botón al fondo!');
+  });
+</script>
+
+</body>
+</html>
